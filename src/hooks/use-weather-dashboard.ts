@@ -3,6 +3,7 @@
 import * as React from "react";
 import { useCitySearch } from "@/hooks/use-city-search";
 import { useUnits } from "@/hooks/use-units";
+import { useLocale } from "@/hooks/use-locale";
 import { useWeather } from "@/hooks/use-weather";
 import type { GeoResult } from "@/services/weather/weather.types";
 
@@ -25,6 +26,7 @@ export function useWeatherDashboard() {
   const [locationError, setLocationError] = React.useState<string | null>(null);
   const searchBoxRef = React.useRef<HTMLDivElement>(null);
   const { units, setUnits } = useUnits();
+  const { locale, setLocale: setLocaleHook } = useLocale();
 
   const citySearch = useCitySearch(query);
   const weatherQuery = useWeather(selectedCity, units, refreshToken);
@@ -117,9 +119,11 @@ export function useWeatherDashboard() {
     setUnits,
     setSelectedDate,
     setIsSuggestionsOpen,
+    setLocale: setLocaleHook,
     handleQueryChange,
     handleSelectCity,
     handleUseMyLocation,
     handleRefresh,
+    locale,
   };
 }

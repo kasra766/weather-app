@@ -25,6 +25,8 @@ export function WeatherApp() {
     setUnits,
     setSelectedDate,
     setIsSuggestionsOpen,
+    locale,
+    setLocale,
     handleQueryChange,
     handleSelectCity,
     handleUseMyLocation,
@@ -32,13 +34,15 @@ export function WeatherApp() {
   } = useWeatherDashboard();
 
   return (
-    <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-5 sm:px-6 sm:py-8 lg:py-10">
+    <div className="relative mx-auto flex w-full max-w-6xl flex-col px-4 py-5 sm:px-6 sm:py-8 lg:py-10">
       <WeatherHeader
         onUseMyLocation={handleUseMyLocation}
         onRefresh={handleRefresh}
         isRefreshing={isRefreshing}
         units={units}
         onUnitsChange={setUnits}
+        locale={locale}
+        setLocale={setLocale}
       />
 
       <CitySearch
@@ -61,8 +65,8 @@ export function WeatherApp() {
         </div>
       )}
 
-      <main className="flex flex-1 flex-col gap-5 sm:gap-6">
-        <div className="grid gap-5 sm:gap-6 lg:grid-cols-[1.15fr_0.85fr]">
+      <main className="flex flex-1 flex-col gap-5 sm:gap-6 lg:grid-cols-[1.15fr_0.85fr]">
+        <div>
           <CurrentWeatherCard
             weather={weather}
             selectedCity={selectedCity}
@@ -80,25 +84,29 @@ export function WeatherApp() {
       </main>
 
       <footer className="border-subtle-border text-muted mt-8 flex flex-col gap-2 border-t pt-5 text-xs sm:flex-row sm:items-center sm:justify-between">
-        <p>Built with Next.js, Tailwind CSS, and shadcn/ui-inspired components.</p>
+        <p>
+          {locale === "fa"
+            ? "ساخته شده با Next.js، Tailwind CSS و کامپوننت‌های hshadcn/ui-inspired."
+            : "Built with Next.js, Tailwind CSS, and shadcn/ui-inspired components."}
+        </p>
         <p>
           Weather data by{" "}
           <a
             href="https://open-meteo.com/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-accent underline underline-offset-4 hover:opacity-80"
+            className="text-accent underline decoration-current/30 underline-offset-4 hover:opacity-80"
           >
             Open-Meteo
           </a>
-          .
+          . .
         </p>
       </footer>
 
       {isLoadingWeather && !weather && (
         <div className="glass-panel text-foreground pointer-events-none fixed top-4 left-1/2 z-30 flex w-fit -translate-x-1/2 items-center gap-2 rounded-full px-4 py-2 text-sm">
-          <LoaderCircle className="text-accent h-4 w-4 animate-spin" />
-          Loading weather...
+          <LoaderCircle className="text-accent h-4 w-4 animate-spin" />{" "}
+          {locale === "fa" ? "در حال بارگذاری..." : "Loading weather..."}
         </div>
       )}
     </div>
