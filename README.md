@@ -1,29 +1,42 @@
 # Weather Glass
 
-A glassmorphism weather web app built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, and **shadcn/ui-style** components. It uses the free **Open-Meteo** APIs (no API key required) for city search, current conditions, and a 7-day forecast.
+A glassmorphism weather web app built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS v4**, **Axios**, and **React Query**, with shadcn/ui-inspired components. Powered by the free [Open-Meteo](https://open-meteo.com/) APIs — **no API key required**.
+
+> **Live demo:** [https://weather-app-kasra766s-projects.vercel.app](https://weather-app-kasra766s-projects.vercel.app)
 
 ## Features
 
-- **Real weather data** (Open-Meteo): current conditions + 7-day forecast
-- **City search** with geocoding (change city anytime)
-- **"My location"** support (browser geolocation)
-- **Hourly predictions** for the selected day
-- **Sun / moon / rain / snow / storm / fog** condition visuals and icons
-- **Refresh button** for on-demand weather updates
-- **Units setting**: Metric (°C, km/h) or Imperial (°F, mph), saved locally
-- **Dark / light / system theme** toggle (next-themes) with full theme tokens
-- **Glassmorphism UI** with responsive layout
-- **PWA** support: web manifest + service worker (installable, basic offline shell)
-- **Dockerized** production build (Next.js standalone output)
-- **Prettier + pre-commit hook** (Husky + lint-staged)
-- **pnpm** package management
+- **Real weather data**: current conditions, temperature, "feels like", wind, humidity, and precipitation chance
+- **7-day forecast** — select any day to view its **hourly predictions** (temperature, condition, precipitation probability)
+- **Condition visuals**: animated sun, moon, rain, and snow scenes plus day/night-aware weather icons (also cloud, storm, and fog)
+- **City search** with geocoding and **"My location"** browser geolocation
+- **Refresh button** for on-demand updates (bypasses cached weather responses)
+- **Units setting**: Metric (°C, km/h) or Imperial (°F, mph), persisted in `localStorage`
+- **Dark / light / system theme** toggle with full light and dark theme tokens (`next-themes`)
+- **Responsive glassmorphism UI** for mobile, tablet, and desktop
+- **PWA** support: web manifest, icons, and service worker (installable, basic offline shell)
+- **Dockerized** production build using Next.js standalone output
+- **Prettier + Husky pre-commit hook** (`lint-staged`)
+
+## Live deployment
+
+Deployed on Vercel from [github.com/kasra766/weather-app](https://github.com/kasra766/weather-app):
+
+**https://weather-app-kasra766s-projects.vercel.app**
+
+Pushes to `main` trigger automatic production deployments.
 
 ## Tech stack
 
-- Next.js 16 (App Router) + React 19
-- Tailwind CSS v4
-- next-themes, lucide-react
-- Open-Meteo Geocoding + Forecast APIs
+| Layer         | Choice                                                     |
+| ------------- | ---------------------------------------------------------- |
+| Framework     | Next.js 16 (App Router, Turbopack) + React 19 + TypeScript |
+| Styling       | Tailwind CSS v4, CSS theme tokens, `lucide-react` icons    |
+| Data fetching | Axios + TanStack React Query v5                            |
+| Theming       | `next-themes` (class-based dark/light/system)              |
+| Dialogs       | `@radix-ui/react-dialog`                                   |
+| Weather data  | Open-Meteo Geocoding + Forecast APIs                       |
+| Tooling       | pnpm, ESLint, Prettier, Husky, lint-staged                 |
 
 ## Getting started
 
@@ -32,30 +45,32 @@ A glassmorphism weather web app built with **Next.js (App Router)**, **TypeScrip
 - Node.js 20+ (Node 22 recommended)
 - pnpm
 
-### Install
+### Install and run locally
 
 ```bash
 pnpm install
-```
-
-### Run locally (development)
-
-```bash
 pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
-### Build and run (production)
+### Build and run in production
 
 ```bash
 pnpm build
 pnpm start
 ```
 
-## Docker
+### Optional environment variables
 
-Build and run with Docker:
+Defaults live in `src/constants/api.ts`; copy `.env.example` to `.env.local` only if you need to override the upstream URLs:
+
+```bash
+OPEN_METEO_GEOCODING_URL=https://geocoding-api.open-meteo.com/v1/search
+OPEN_METEO_FORECAST_URL=https://api.open-meteo.com/v1/forecast
+```
+
+## Docker
 
 ```bash
 docker build -t weather-glass .
@@ -72,65 +87,78 @@ Then open [http://localhost:3000](http://localhost:3000).
 
 ## Scripts
 
-- `pnpm dev` – start dev server
-- `pnpm build` – production build
-- `pnpm start` – run production server
-- `pnpm lint` – run ESLint
-- `pnpm typecheck` – run TypeScript checks
-- `pnpm format` – format with Prettier
-- `pnpm format:check` – check formatting
+| Command             | Description                         |
+| ------------------- | ----------------------------------- |
+| `pnpm dev`          | Start the development server        |
+| `pnpm build`        | Create a production build           |
+| `pnpm start`        | Serve the production build          |
+| `pnpm lint`         | Run ESLint                          |
+| `pnpm typecheck`    | Run TypeScript checks (`tsc --noE`) |
+| `pnpm format`       | Format files with Prettier          |
+| `pnpm format:check` | Check formatting                    |
 
-## API choice: Open-Meteo
+## API routes
 
-This app uses [Open-Meteo](https://open-meteo.com/) because it is free for non-commercial use, requires **no API key**, and provides:
+The app proxies Open-Meteo through internal Next.js route handlers so URLs and request parameters stay centralized in `src/constants/api.ts` and `src/services/weather/`:
 
-- Geocoding (city search): `https://geocoding-api.open-meteo.com/v1/search`
-- Forecast + current weather: `https://api.open-meteo.com/v1/forecast`
+- `GET /api/geocode?q=London` → city suggestions
+- `GET /api/weather?lat=...&lon=...&name=...&country=...&units=metric` → current, 168 hourly, and 7 daily forecast points
 
-The app calls these through internal Next.js route handlers:
+Open-Meteo endpoints used:
 
-- `GET /api/geocode?q=London`
-- `GET /api/weather?lat=...&lon=...&name=...&country=...`
+- `https://geocoding-api.open-meteo.com/v1/search`
+- `https://api.open-meteo.com/v1/forecast`
 
 ## Project structure
 
 ```text
 src/
   app/
-    api/geocode/route.ts   # city search proxy
-    api/weather/route.ts   # weather proxy
-    manifest.ts            # PWA manifest
-    layout.tsx             # theme/provider + metadata
-    page.tsx               # app entry
+    api/geocode/route.ts       # city search proxy
+    api/weather/route.ts       # weather proxy (units + cache control)
+    globals.css                # theme tokens, glass utilities, scene animations
+    layout.tsx                 # providers, metadata, ambient background
+    manifest.ts                # PWA manifest
+    page.tsx                   # app entry
   components/
-    weather-app.tsx        # main UI composition
-    theme-toggle.tsx       # dark/light toggle
+    query-provider.tsx         # React Query provider
+    sw-register.tsx            # service worker registration
     theme-provider.tsx
-    sw-register.tsx        # service worker registration
-  constants/
-    api.ts                 # API route paths, Open-Meteo URLs, query config
-  services/
+    theme-toggle.tsx
+    weather-app.tsx            # main UI composition
     weather/
-      weather.api.ts       # Open-Meteo + internal API fetch functions
-      weather.queries.ts   # React Query hooks/keys
-      weather.types.ts     # weather/geocoding types
+      city-search.tsx
+      current-weather-card.tsx
+      forecast-card.tsx
+      format.ts
+      hourly-forecast-card.tsx
+      settings-dialog.tsx
+      stat-card.tsx
+      weather-header.tsx
+      weather-icon.tsx
+      weather-scene.tsx
+  constants/api.ts             # API routes, Open-Meteo URLs, query config
   hooks/
-    use-weather-dashboard.ts
     use-city-search.ts
-    use-weather.ts
     use-debounced-value.ts
-  components/
-    weather/               # header, search, current weather, forecast, stat card
+    use-units.ts
+    use-weather-dashboard.ts
+    use-weather.ts
   lib/
-    weather.ts             # location formatting + WMO weather-code mapping
+    units-store.ts             # persisted unit preference
     utils.ts
+    weather.ts                 # location formatting + WMO code mapping
+  services/weather/
+    weather.api.ts             # Axios calls + payload normalization
+    weather.queries.ts         # React Query keys and hooks
+    weather.types.ts
 public/
-  sw.js                    # service worker
-  icon-*.png               # PWA icons
+  sw.js                        # service worker
+  icon-*.png                   # PWA icons
 ```
 
 ## Notes
 
 - The service worker is registered in production builds only.
-- Weather responses are fetched with `no-store` from the upstream API and served with short cache headers from the app routes.
-- For commercial/high-volume use, review Open-Meteo licensing/plan requirements.
+- Weather responses are cached by React Query (5 minutes stale time); the Refresh button bumps a cache-busting token and requests `no-store` responses from the app routes.
+- For commercial or high-volume use, review [Open-Meteo licensing](https://open-meteo.com/en/terms) and plan requirements.
