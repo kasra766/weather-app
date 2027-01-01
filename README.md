@@ -119,6 +119,9 @@ src/
     globals.css                # theme tokens, glass utilities, scene animations
     layout.tsx                 # providers, metadata, ambient background
     manifest.ts                # PWA manifest
+    icon.svg                   # browser tab icon (vector)
+    favicon.ico                # multi-size tab icon fallback
+    apple-icon.png             # iOS home screen icon
     page.tsx                   # app entry
   components/
     query-provider.tsx         # React Query provider
