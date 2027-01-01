@@ -49,7 +49,7 @@ export function CitySearch({
       </div>
 
       {isOpen && suggestions.length > 0 && (
-        <div className="glass-panel absolute mt-2 w-full overflow-hidden rounded-2xl p-1.5">
+        <div className="absolute mt-2 w-full overflow-hidden rounded-2xl border border-slate-200 bg-white p-1.5 dark:border-slate-700 dark:bg-slate-900">
           {suggestions.map((city) => (
             <button
               key={city.id}

@@ -77,36 +77,7 @@ export function WeatherHeader({
             {locale === "fa" ? "بازه‌سازی" : "Refresh"}
           </span>
         </button>
-        {locale !== undefined ? (
-          isPersian ? (
-            <button
-              type="button"
-              onClick={() => setLocale && setLocale("en")}
-              className="glass-button inline-flex h-10 items-center gap-2 rounded-2xl px-3 text-xs font-medium"
-              aria-label="Switch to English"
-            >
-              <span className="h-4 w-4" /> EN
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setLocale && setLocale("fa")}
-              className="glass-button inline-flex h-10 items-center gap-2 rounded-2xl px-3 text-xs font-medium"
-              aria-label="Switch to Persian"
-            >
-              <span className="h-4 w-4" /> FA
-            </button>
-          )
-        ) : (
-          <button
-            type="button"
-            onClick={() => setLocale && setLocale("fa")}
-            className="glass-button inline-flex h-10 items-center gap-2 rounded-2xl px-3 text-xs font-medium"
-            aria-label="Switch to Persian"
-          >
-            <span className="h-4 w-4" /> FA
-          </button>
-        )}
+        {/* Language switcher EN/FA buttons - will be implemented in a separate branch */}
         <SettingsDialog units={units} onUnitsChange={onUnitsChange} />
         <ThemeToggle />
       </div>

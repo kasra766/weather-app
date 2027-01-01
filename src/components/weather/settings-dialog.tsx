@@ -61,7 +61,7 @@ export function SettingsDialog({ units, onUnitsChange }: SettingsDialogProps) {
               <button
                 type="button"
                 aria-label="Close settings"
-                className="glass-button justify-rounded-xl inline-flex h-8 w-8 items-center"
+                className="glass-button inline-flex h-10 items-center gap-2 rounded-2xl px-3 text-sm font-medium disabled:opacity-60 sm:px-1"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -100,31 +100,7 @@ export function SettingsDialog({ units, onUnitsChange }: SettingsDialogProps) {
             </div>
 
             <div>
-              <p className="text-muted mb-3 text-xs font-semibold tracking-wider uppercase">
-                {locale === "fa" ? "زبان" : "Language"}
-              </p>
-              <div className="grid grid-cols-2 gap-3">
-                {LOCALES.map((lang) => {
-                  const active = locale === lang;
-                  const name = LOCALE_NAMES[lang];
-                  return (
-                    <button
-                      key={lang}
-                      type="button"
-                      onClick={() => setLocale(lang)}
-                      className={cn(
-                        "glass-subtle rounded-xl px-3 py-2 text-sm font-medium transition",
-                        active && "border-accent bg-accent-soft",
-                      )}
-                    >
-                      {name}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div>
+              {/* Language switcher - will be implemented in a separate branch */}
               <p className="text-muted mb-3 text-xs font-semibold tracking-wider uppercase">
                 {locale === "fa" ? "تم" : "Theme"}
               </p>

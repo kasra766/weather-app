@@ -66,7 +66,7 @@ export function WeatherApp() {
       )}
 
       <main className="flex flex-1 flex-col gap-5 sm:gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-        <div>
+        <div className="flex flex-col gap-5">
           <CurrentWeatherCard
             weather={weather}
             selectedCity={selectedCity}
@@ -99,7 +99,6 @@ export function WeatherApp() {
           >
             Open-Meteo
           </a>
-          . .
         </p>
       </footer>
 
